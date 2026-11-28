@@ -59,7 +59,925 @@
       transition: transform 0.25s ease, box-shadow 0.25s ease;
     }
 
-    .hero-card:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 18px 34px -14px rgba(15, 23, 42, 0.22);
-    
+    .hero-card h1,
+    .hero-card h2 {
+      font-size: 1.32rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .hero-card p {
+      font-size: 0.92rem;
+      opacity: 0.94;
+      margin-bottom: 12px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(6px);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    /* کارت اختصاصی واحد پس از ورود */
+    .member-dashboard {
+      background: linear-gradient(145deg, #0f172a, #1e293b);
+      color: #ffffff;
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: 0 18px 36px -14px rgba(15, 23, 42, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      animation: fadeSlideIn 0.35s ease;
+    }
+
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .bank-card-visual {
+      background: linear-gradient(135deg, #1d4ed8, #0284c7);
+      border-radius: 18px;
+      padding: 18px;
+      margin: 14px 0;
+      box-shadow: 0 12px 24px -10px rgba(2, 132, 199, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+    }
+
+    .bank-card-number {
+      font-size: 1.22rem;
+      font-weight: 800;
+      letter-spacing: 2px;
+      margin: 10px 0;
+      text-align: center;
+      background: rgba(0, 0, 0, 0.18);
+      padding: 8px 12px;
+      border-radius: 12px;
+    }
+
+    .bank-detail-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.85rem;
+      background: rgba(255, 255, 255, 0.12);
+      padding: 8px 12px;
+      border-radius: 10px;
+      margin-top: 8px;
+      flex-wrap: wrap;
+    }
+
+    .copy-light {
+      background: #ffffff;
+      color: #0f172a;
+      border: none;
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .urgent-banner {
+      background: linear-gradient(135deg, #991b1b, #dc2626);
+      color: #ffffff;
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: 0 12px 28px -10px rgba(220, 38, 38, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      animation: urgentPulse 2.2s infinite ease-in-out;
+    }
+
+    @keyframes urgentPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.01); }
+    }
+
+    .urgent-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .urgent-badge {
+      background: #ffffff;
+      color: #b91c1c;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: 0 6px 20px -12px rgba(15, 23, 42, 0.08);
+    }
+
+    .card-header-toggle {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      user-select: none;
+      gap: 12px;
+    }
+
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .chevron {
+      font-size: 1rem;
+      color: var(--muted);
+      transition: transform 0.3s ease;
+    }
+
+    .chevron.open {
+      transform: rotate(180deg);
+    }
+
+    .collapse-body {
+      max-height: 0;
+      overflow: hidden;
+      opacity: 0;
+      transition: max-height 0.42s ease, opacity 0.32s ease, margin-top 0.32s ease;
+      margin-top: 0;
+    }
+
+    .collapse-body.open {
+      max-height: 1800px;
+      opacity: 1;
+      margin-top: 14px;
+    }
+
+    .extra-banners-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 600px) {
+      .extra-banners-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    @media (max-width: 520px) {
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .stat-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .stat-label {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .stat-value {
+      font-size: 1.12rem;
+      font-weight: 800;
+    }
+
+    .debt-item {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px;
+      border-radius: 16px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      margin-bottom: 10px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .badge-unpaid { background: var(--danger-bg); color: var(--danger); }
+    .badge-pending { background: var(--warn-bg); color: var(--warn); }
+    .badge-paid { background: var(--success-bg); color: var(--success); }
+
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 10px 16px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.2s ease, background 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: var(--primary); color: #ffffff; }
+    .btn-primary:hover { background: var(--primary-2); }
+    .btn-soft { background: #e2e8f0; color: var(--text); }
+    .btn-success { background: var(--success); color: #ffffff; }
+
+    .input,
+    .textarea,
+    .select {
+      width: 100%;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.92rem;
+      background: #ffffff;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.show { display: flex; }
+
+    .modal-box {
+      width: 100%;
+      max-width: 480px;
+      background: var(--surface);
+      border-radius: 22px;
+      padding: 22px;
+      box-shadow: 0 24px 50px -12px rgba(15, 23, 42, 0.35);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #0f172a;
+      color: #ffffff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      z-index: 200;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .muted { color: var(--muted); font-size: 0.88rem; }
+    .row-between { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- بنر اصلی -->
+    <section class="hero-card" style="--card-start: #1e3a8a; --card-end: #2563eb;">
+      <h1>سامانه مدیریت ساختمان</h1>
+      <p>اطلاع‌رسانی، وضعیت شارژ واحدها، پرداخت آنلاین و ثبت درخواست ساکنین</p>
+      <div class="status-pill" id="connectionStatus">در حال بررسی اتصال به دیتابیس...</div>
+    </section>
+
+    <!-- خبر اضطراری -->
+    <section class="urgent-banner" id="urgentSection" style="display: none;">
+      <div class="urgent-header">
+        <span class="urgent-badge">خبر اضطراری</span>
+        <span id="urgentDate" style="font-size: 0.8rem; opacity: 0.9;"></span>
+      </div>
+      <div id="urgentTitle" style="font-size: 1.08rem; font-weight: 800; margin-bottom: 4px;"></div>
+      <div id="urgentText" style="font-size: 0.92rem; opacity: 0.96;"></div>
+    </section>
+
+    <!-- کارت ورود (وقتی کاربر هنوز وارد نشده) -->
+    <section class="card" id="guestLoginCard">
+      <div class="row-between">
+        <div>
+          <div class="card-title">ورود اعضای ساختمان</div>
+          <div class="muted">برای مشاهده شماره کارت و شبای ساختمان، وضعیت شارژ و ارسال رسید واریزی وارد شوید.</div>
+        </div>
+        <button class="btn btn-primary" id="openLoginBtn">ورود به حساب واحد</button>
+      </div>
+    </section>
+
+    <!-- داشبورد اختصاصی واحد (بلافاصله بعد از لاگین ظاهر می‌شود) -->
+    <section class="member-dashboard" id="memberDashboard" style="display: none;">
+      <div class="row-between">
+        <div>
+          <span style="font-size: 0.78rem; background: rgba(56,189,248,0.2); color: #7dd3fc; padding: 3px 10px; border-radius: 999px; font-weight: 700;">پنل اختصاصی عضو ساختمان</span>
+          <h2 id="dashUserHeader" style="font-size: 1.2rem; margin-top: 6px;">خوش آمدید</h2>
+          <div id="dashUserSub" style="font-size: 0.85rem; color: #94a3b8;"></div>
+        </div>
+        <button class="btn btn-soft" id="logoutBtn" style="padding: 8px 14px;">خروج</button>
+      </div>
+
+      <!-- کارت بانکی مدیر ساختمان با دکمه کپی -->
+      <div class="bank-card-visual">
+        <div class="row-between">
+          <span style="font-size: 0.82rem; opacity: 0.9;">حساب رسمی شارژ ساختمان</span>
+          <span id="dashAccOwner" style="font-size: 0.85rem; font-weight: 700;">مدیریت ساختمان</span>
+        </div>
+        <div class="bank-card-number" id="dashAccCard" dir="ltr">6037-9918-1234-5678</div>
+        <div class="row-between">
+          <span style="font-size: 0.8rem; opacity: 0.9;">برای کپی شماره کارت بزنید</span>
+          <button type="button" class="copy-light" data-copy="dashAccCard">کپی شماره کارت</button>
+        </div>
+
+        <div class="bank-detail-row">
+          <span>شبا: <strong id="dashAccSheba" dir="ltr">IR000000000000000000000000</strong></span>
+          <button type="button" class="copy-light" data-copy="dashAccSheba">کپی شبا</button>
+        </div>
+        <div class="bank-detail-row">
+          <span>شماره حساب: <strong id="dashAccNumber" dir="ltr">0102030405001</strong></span>
+          <button type="button" class="copy-light" data-copy="dashAccNumber">کپی حساب</button>
+        </div>
+      </div>
+
+      <!-- فرم مستقیم اعلام پرداخت شارژ ماهانه و ارسال رسید به مدیر -->
+      <div style="background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 16px; padding: 14px; margin-top: 12px;">
+        <div style="font-weight: 800; font-size: 0.98rem; margin-bottom: 8px; color: #f8fafc;">
+          ثبت و اطلاع‌رسانی پرداخت شارژ به مدیر
+        </div>
+        <form id="directReceiptForm">
+          <input type="text" class="input" id="directMonthTitle" placeholder="بابت (مثلاً: شارژ آبان ۱۴۰۵)" required />
+          <input type="number" class="input" id="directAmount" placeholder="مبلغ واریزی به تومان (مثلاً: 1500000)" required />
+          <input type="text" class="input" id="directTrackingCode" placeholder="شماره پیگیری / مرجع تراکنش بانکی" required />
+          <input type="text" class="input" id="directNote" placeholder="توضیح یا زمان واریز (اختیاری)" />
+          <button type="submit" class="btn btn-success" style="width: 100%;">ارسال رسید و اطلاع به مدیر ساختمان</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- بنرهای اطلاع‌رسانی -->
+    <section class="extra-banners-grid" id="extraBannersContainer"></section>
+
+    <!-- آمار خلاصه -->
+    <section class="stats-grid">
+      <div class="stat-box">
+        <div class="stat-label">واحدهای تسویه‌شده</div>
+        <div class="stat-value" id="statPaidCount" style="color: var(--success);">۰ از ۰</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">مبلغ ثبت‌شده / پرداختی</div>
+        <div class="stat-value" id="statPaidAmount" style="color: var(--primary);">۰ تومان</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">بدهی باقی‌مانده</div>
+        <div class="stat-value" id="statUnpaidAmount" style="color: var(--danger);">۰ تومان</div>
+      </div>
+    </section>
+
+    <!-- لیست بدهی‌های ثبت‌شده توسط مدیر -->
+    <section class="card">
+      <div class="card-header-toggle" data-target="debtsBody" data-chevron="debtsChevron">
+        <div class="card-title">لیست شارژ و بدهی‌های اعلام‌شده</div>
+        <span class="chevron open" id="debtsChevron">▾</span>
+      </div>
+      <div class="collapse-body open" id="debtsBody">
+        <div id="debtsList"></div>
+      </div>
+    </section>
+
+    <!-- ثبت درخواست و گزارش -->
+    <section class="card">
+      <div class="card-header-toggle" data-target="requestsBody" data-chevron="requestsChevron">
+        <div class="card-title">ثبت درخواست و پیام به مدیریت</div>
+        <span class="chevron open" id="requestsChevron">▾</span>
+      </div>
+      <div class="collapse-body open" id="requestsBody">
+        <form id="requestForm">
+          <input type="text" class="input" id="reqSubject" placeholder="عنوان درخواست (مثلاً: خرابی چراغ پارکینگ)" required />
+          <textarea class="textarea" rows="3" id="reqMessage" placeholder="متن پیام شما (نام و واحد شما خودکار ثبت می‌شود)..." required></textarea>
+          <button type="submit" class="btn btn-primary">ارسال پیام به مدیر</button>
+        </form>
+        <hr style="border: none; border-top: 1px solid var(--border); margin: 16px 0;" />
+        <div id="requestsList"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- مودال ورود -->
+  <div class="modal-backdrop" id="loginModal">
+    <div class="modal-box">
+      <div class="row-between" style="margin-bottom: 12px;">
+        <h3 style="font-size: 1.1rem; font-weight: 800;">ورود به حساب واحد</h3>
+        <button class="btn btn-soft" id="closeLoginBtn" style="padding: 6px 12px;">بستن</button>
+      </div>
+      <p class="muted" style="margin-bottom: 12px;">نام، نام کاربری و رمز عبور واحد خود را وارد کنید.</p>
+      <input type="text" class="input" id="loginFullName" placeholder="نام و نام خانوادگی (مثلاً: ساکن واحد ۱)" />
+      <input type="text" class="input" id="loginUsername" placeholder="نام کاربری (مثلاً: unit1)" />
+      <input type="password" class="input" id="loginPassword" placeholder="رمز عبور" />
+      <button class="btn btn-primary" id="submitLoginBtn" style="width: 100%;">ورود به پنل واحد</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toastBox"></div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getDatabase,
+      ref,
+      onValue,
+      set,
+      update,
+      push
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCEuBvnCZkmsOy_JCwVNGHp2G1ndSpTfWQ",
+      authDomain: "building-manager-38756.firebaseapp.com",
+      databaseURL: "https://building-manager-38756-default-rtdb.firebaseio.com",
+      projectId: "building-manager-38756",
+      storageBucket: "building-manager-38756.appspot.com",
+      messagingSenderId: "842453284967",
+      appId: "1:842453284967:web:507a7c6666424c66838d16"
+    };
+
+    const DEFAULT_PAYMENT_INFO = {
+      owner: "مدیریت ساختمان",
+      card: "6037-9918-1234-5678",
+      sheba: "IR000000000000000000000000",
+      account: "0102030405001"
+    };
+
+    const DEFAULT_UNITS = {
+      unit1: {
+        unitCode: "واحد ۱",
+        fullName: "ساکن واحد ۱",
+        username: "unit1",
+        password: "1234"
+      }
+    };
+
+    const DEFAULT_DEBTS = {
+      debt_unit1_b4: {
+        id: "debt_unit1_b4",
+        unitKey: "unit1",
+        unitCode: "واحد ۱",
+        residentName: "ساکن واحد ۱",
+        username: "unit1",
+        title: "شارژ این ماه",
+        amount: 1500000,
+        status: "unpaid",
+        trackingCode: "",
+        paidAt: ""
+      }
+    };
+
+    const DEFAULT_BANNERS = [
+      {
+        id: "banner_charges",
+        title: "شفافیت مالی ساختمان",
+        subtitle: "مشاهده وضعیت پرداخت‌ها و تسویه حساب واحدها",
+        startColor: "#0f766e",
+        endColor: "#0d9488"
+      },
+      {
+        id: "banner_rules",
+        title: "اطلاعیه‌ها و مقررات",
+        subtitle: "هماهنگی امور مشاعات، آسانسور و نظافت ساختمان",
+        startColor: "#4338ca",
+        endColor: "#6366f1"
+      }
+    ];
+
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
+
+    let currentSession = JSON.parse(sessionStorage.getItem("building_unit_session") || "null");
+    let unitsData = { ...DEFAULT_UNITS };
+    let debtsData = { ...DEFAULT_DEBTS };
+    let bannersData = [...DEFAULT_BANNERS];
+    let paymentInfo = { ...DEFAULT_PAYMENT_INFO };
+    let selectedDebtIdForPay = null;
+
+    function showToast(msg) {
+      const toast = document.getElementById("toastBox");
+      toast.textContent = msg;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 2600);
+    }
+
+    function formatMoney(num) {
+      return Number(num || 0).toLocaleString("fa-IR") + " تومان";
+    }
+
+    function toPersianDigits(str) {
+      return String(str).replace(/\d/g, d => "۰۱۲۳۴۵۶۷۸۹"[d]);
+    }
+
+    function renderPaymentInfo() {
+      document.getElementById("dashAccOwner").textContent = paymentInfo.owner || "مدیریت ساختمان";
+      document.getElementById("dashAccCard").textContent = paymentInfo.card || "-";
+      document.getElementById("dashAccSheba").textContent = paymentInfo.sheba || "-";
+      document.getElementById("dashAccNumber").textContent = paymentInfo.account || "-";
+    }
+
+    document.querySelectorAll(".card-header-toggle").forEach(header => {
+      header.addEventListener("click", () => {
+        const body = document.getElementById(header.dataset.target);
+        const chevron = document.getElementById(header.dataset.chevron);
+        const isOpen = body.classList.contains("open");
+        body.classList.toggle("open", !isOpen);
+        chevron.classList.toggle("open", !isOpen);
+      });
+    });
+
+    document.querySelectorAll("[data-copy]").forEach(btn => {
+      btn.addEventListener("click", async () => {
+        const text = document.getElementById(btn.dataset.copy).textContent.trim();
+        try {
+          await navigator.clipboard.writeText(text);
+          showToast("در حافظه کپی شد");
+        } catch {
+          showToast(text);
+        }
+      });
+    });
+
+    function renderSessionUI() {
+      const guestCard = document.getElementById("guestLoginCard");
+      const memberDash = document.getElementById("memberDashboard");
+
+      if (currentSession) {
+        guestCard.style.display = "none";
+        memberDash.style.display = "block";
+        document.getElementById("dashUserHeader").textContent =
+          `${currentSession.fullName} (${currentSession.unitCode})`;
+        document.getElementById("dashUserSub").textContent =
+          `نام کاربری: ${currentSession.username} • دسترسی کامل پرداخت و ارسال رسید فعال است`;
+        renderPaymentInfo();
+      } else {
+        guestCard.style.display = "block";
+        memberDash.style.display = "none";
+      }
+    }
+
+    function renderExtraBanners() {
+      const container = document.getElementById("extraBannersContainer");
+      container.innerHTML = "";
+      bannersData.forEach(item => {
+        const div = document.createElement("div");
+        div.className = "hero-card";
+        div.style.setProperty("--card-start", item.startColor || "#0f766e");
+        div.style.setProperty("--card-end", item.endColor || "#0d9488");
+        div.innerHTML = `
+          <h2>${item.title}</h2>
+          <p style="margin-bottom: 0;">${item.subtitle}</p>
+        `;
+        container.appendChild(div);
+      });
+    }
+
+    function renderUrgentNews(urgent) {
+      const section = document.getElementById("urgentSection");
+      if (urgent && urgent.active && urgent.text) {
+        section.style.display = "block";
+        document.getElementById("urgentTitle").textContent = urgent.title || "اطلاعیه فوری ساختمان";
+        document.getElementById("urgentText").textContent = urgent.text;
+        document.getElementById("urgentDate").textContent = urgent.date || "";
+      } else {
+        section.style.display = "none";
+      }
+    }
+
+    function renderDebts() {
+      const list = document.getElementById("debtsList");
+      const items = Object.values(debtsData);
+      list.innerHTML = "";
+
+      let paidCount = 0;
+      let paidSum = 0;
+      let unpaidSum = 0;
+
+      items.forEach(debt => {
+        const amt = Number(debt.amount || 0);
+        if (debt.status === "paid") {
+          paidCount += 1;
+          paidSum += amt;
+        } else if (debt.status === "pending") {
+          paidSum += amt;
+        } else {
+          unpaidSum += amt;
+        }
+
+        const badgeHtml =
+          debt.status === "paid"
+            ? `<span class="badge badge-paid">تسویه شده</span>`
+            : debt.status === "pending"
+            ? `<span class="badge badge-pending">رسید ارسال شد (کد: ${debt.trackingCode || "-"})</span>`
+            : `<span class="badge badge-unpaid">بدهکار</span>`;
+
+        const actionBtnHtml =
+          debt.status === "paid"
+            ? `<span class="muted">تایید مدیر</span>`
+            : `<button class="btn btn-primary" data-fill-debt="${debt.id}">ثبت رسید این بدهی</button>`;
+
+        const row = document.createElement("div");
+        row.className = "debt-item";
+        row.innerHTML = `
+          <div>
+            <div style="font-weight: 800; font-size: 0.98rem;">${debt.residentName} — ${debt.unitCode} (${debt.title})</div>
+            <div class="muted">مبلغ: <strong>${formatMoney(amt)}</strong></div>
+          </div>
+          <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+            ${badgeHtml}
+            ${actionBtnHtml}
+          </div>
+        `;
+        list.appendChild(row);
+      });
+
+      document.getElementById("statPaidCount").textContent =
+        `${toPersianDigits(paidCount)} از ${toPersianDigits(items.length)}`;
+      document.getElementById("statPaidAmount").textContent = formatMoney(paidSum);
+      document.getElementById("statUnpaidAmount").textContent = formatMoney(unpaidSum);
+
+      list.querySelectorAll("[data-fill-debt]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const debt = debtsData[btn.dataset.fillDebt];
+          if (!debt) return;
+          if (!currentSession) {
+            document.getElementById("loginUsername").value = debt.username || "";
+            document.getElementById("loginFullName").value = debt.residentName || "";
+            document.getElementById("loginModal").classList.add("show");
+            showToast("ابتدا وارد حساب واحد شوید");
+            return;
+          }
+          selectedDebtIdForPay = debt.id;
+          document.getElementById("directMonthTitle").value = debt.title;
+          document.getElementById("directAmount").value = debt.amount;
+          document.getElementById("memberDashboard").scrollIntoView({ behavior: "smooth" });
+          document.getElementById("directTrackingCode").focus();
+          showToast("اطلاعات بدهی در فرم بالا پر شد؛ کد پیگیری را وارد کنید");
+        });
+      });
+    }
+
+    function renderRequests(requestsObj) {
+      const list = document.getElementById("requestsList");
+      list.innerHTML = "";
+      if (!requestsObj) {
+        list.innerHTML = `<div class="muted">هنوز پیامی ثبت نشده است.</div>`;
+        return;
+      }
+
+      const arr = Object.values(requestsObj).reverse();
+      arr.forEach(item => {
+        const div = document.createElement("div");
+        div.className = "debt-item";
+        div.innerHTML = `
+          <div style="width: 100%;">
+            <div class="row-between" style="margin-bottom: 4px;">
+              <strong>${item.subject}</strong>
+              <span class="badge badge-paid">${item.fullName} • ${item.unitCode}</span>
+            </div>
+            <p style="font-size: 0.9rem; margin-bottom: 4px;">${item.message}</p>
+            <div class="muted" style="font-size: 0.78rem;">${item.createdAt || ""}</div>
+          </div>
+        `;
+        list.appendChild(div);
+      });
+    }
+
+    // کنترل مودال ورود
+    const loginModal = document.getElementById("loginModal");
+    document.getElementById("openLoginBtn").addEventListener("click", () => {
+      loginModal.classList.add("show");
+    });
+    document.getElementById("closeLoginBtn").addEventListener("click", () => {
+      loginModal.classList.remove("show");
+    });
+    loginModal.addEventListener("click", e => {
+      if (e.target === loginModal) loginModal.classList.remove("show");
+    });
+
+    document.getElementById("submitLoginBtn").addEventListener("click", () => {
+      const fullNameInput = document.getElementById("loginFullName").value.trim();
+      const usernameInput = document.getElementById("loginUsername").value.trim().toLowerCase();
+      const passwordInput = document.getElementById("loginPassword").value.trim();
+
+      const matchedUnit = Object.values(unitsData).find(
+        u => u.username.toLowerCase() === usernameInput && String(u.password) === passwordInput
+      );
+
+      if (!matchedUnit) {
+        showToast("نام کاربری یا رمز عبور اشتباه است");
+        return;
+      }
+
+      currentSession = {
+        unitCode: matchedUnit.unitCode,
+        fullName: fullNameInput || matchedUnit.fullName,
+        username: matchedUnit.username
+      };
+      sessionStorage.setItem("building_unit_session", JSON.stringify(currentSession));
+      loginModal.classList.remove("show");
+      renderSessionUI();
+      showToast(`خوش آمدید ${currentSession.fullName}`);
+    });
+
+    document.getElementById("logoutBtn").addEventListener("click", () => {
+      currentSession = null;
+      selectedDebtIdForPay = null;
+      sessionStorage.removeItem("building_unit_session");
+      renderSessionUI();
+      showToast("از حساب واحد خارج شدید");
+    });
+
+    // ثبت مستقیم رسید پرداخت شارژ و اطلاع به مدیر
+    document.getElementById("directReceiptForm").addEventListener("submit", async e => {
+      e.preventDefault();
+      if (!currentSession) {
+        showToast("ابتدا وارد حساب واحد شوید");
+        return;
+      }
+
+      const title = document.getElementById("directMonthTitle").value.trim();
+      const amount = Number(document.getElementById("directAmount").value || 0);
+      const trackingCode = document.getElementById("directTrackingCode").value.trim();
+      const note = document.getElementById("directNote").value.trim();
+      const nowFa = new Date().toLocaleString("fa-IR");
+
+      try {
+        // اگر بدهی مشخصی انتخاب شده بود وضعیت آن را به در انتظار تایید تغییر می‌دهد
+        if (selectedDebtIdForPay && debtsData[selectedDebtIdForPay]) {
+          await update(ref(db, `debts/${selectedDebtIdForPay}`), {
+            status: "pending",
+            trackingCode,
+            receiptNote: note,
+            paidAt: nowFa,
+            submittedBy: `${currentSession.fullName} (${currentSession.unitCode})`
+          });
+        } else {
+          // اگر پرداخت آزاد برای شارژ ماه جدید بود، یک ردیف در debts می‌سازد تا مدیر ببیند
+          const newDebtRef = push(ref(db, "debts"));
+          await set(newDebtRef, {
+            id: newDebtRef.key,
+            unitCode: currentSession.unitCode,
+            residentName: currentSession.fullName,
+            username: currentSession.username,
+            title,
+            amount,
+            status: "pending",
+            trackingCode,
+            receiptNote: note,
+            paidAt: nowFa
+          });
+        }
+
+        await push(ref(db, "paymentLogs"), {
+          unitCode: currentSession.unitCode,
+          residentName: currentSession.fullName,
+          title,
+          amount,
+          trackingCode,
+          note,
+          createdAt: nowFa
+        });
+
+        selectedDebtIdForPay = null;
+        document.getElementById("directMonthTitle").value = "";
+        document.getElementById("directAmount").value = "";
+        document.getElementById("directTrackingCode").value = "";
+        document.getElementById("directNote").value = "";
+        showToast("رسید پرداخت با موفقیت برای مدیر ساختمان ارسال شد");
+      } catch {
+        showToast("خطا در ارسال رسید؛ اینترنت را بررسی کنید");
+      }
+    });
+
+    // ارسال درخواست به مدیر
+    document.getElementById("requestForm").addEventListener("submit", async e => {
+      e.preventDefault();
+      if (!currentSession) {
+        showToast("ابتدا وارد حساب واحد شوید");
+        loginModal.classList.add("show");
+        return;
+      }
+
+      const subject = document.getElementById("reqSubject").value.trim();
+      const message = document.getElementById("reqMessage").value.trim();
+      if (!subject || !message) return;
+
+      try {
+        await push(ref(db, "requests"), {
+          subject,
+          message,
+          fullName: currentSession.fullName,
+          unitCode: currentSession.unitCode,
+          username: currentSession.username,
+          createdAt: new Date().toLocaleString("fa-IR")
+        });
+        document.getElementById("reqSubject").value = "";
+        document.getElementById("reqMessage").value = "";
+        showToast("پیام شما برای مدیر ثبت شد");
+      } catch {
+        showToast("خطا در ارسال پیام");
+      }
+    });
+
+    // همگام‌سازی زنده با فایربیس
+    const statusEl = document.getElementById("connectionStatus");
+    onValue(ref(db, ".info/connected"), snap => {
+      statusEl.textContent = snap.val() === true
+        ? "متصل به دیتابیس زنده (همگام با پنل مدیر)"
+        : "در انتظار اتصال پایدار به دیتابیس...";
+    });
+
+    onValue(ref(db, "paymentInfo"), snap => {
+      if (snap.exists()) {
+        paymentInfo = { ...DEFAULT_PAYMENT_INFO, ...snap.val() };
+      } else {
+        set(ref(db, "paymentInfo"), DEFAULT_PAYMENT_INFO).catch(() => {});
+      }
+      renderPaymentInfo();
+    });
+
+    onValue(ref(db, "units"), snap => {
+      if (snap.exists()) {
+        unitsData = snap.val();
+      } else {
+        set(ref(db, "units"), DEFAULT_UNITS).catch(() => {});
+      }
+    });
+
+    onValue(ref(db, "debts"), snap => {
+      if (snap.exists()) {
+        debtsData = snap.val();
+      } else {
+        set(ref(db, "debts"), DEFAULT_DEBTS).catch(() => {});
+      }
+      renderDebts();
+    });
+
+    onValue(ref(db, "banners"), snap => {
+      if (snap.exists()) {
+        bannersData = Object.values(snap.val());
+      } else {
+        set(ref(db, "banners"), DEFAULT_BANNERS).catch(() => {});
+      }
+      renderExtraBanners();
+    });
+
+    onValue(ref(db, "urgentNews"), snap => {
+      renderUrgentNews(snap.exists() ? snap.val() : null);
+    });
+
+    onValue(ref(db, "requests"), snap => {
+      renderRequests(snap.exists() ? snap.val() : null);
+    });
+
+    renderPaymentInfo();
+    renderSessionUI();
+    renderExtraBanners();
+    renderDebts();
+  </script>
+</body>
+</html>
