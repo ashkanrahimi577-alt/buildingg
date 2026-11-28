@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>کنترل و تنظیمات سامانه</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-2: #0f172a;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: #334155;
+      --accent: #3b82f6;
+      --accent-hover: #2563eb;
+      --success: #22c55e;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+      --radius: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Vazirmatn, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      padding: 18px;
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+
+    .wrap {
+      max-width: 760px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: 0 14px 32px -14px rgba(0, 0, 0, 0.5);
+    }
+
+    h1 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    h2 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .input,
+    .textarea {
+      width: 100%;
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.92rem;
+      margin-bottom: 10px;
+    }
+
+    .input:focus,
+    .textarea:focus {
+      outline: 2px solid rgba(59, 130, 246, 0.35);
+      border-color: var(--accent);
+    }
+
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 10px 16px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.2s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: #052e16;
+    }
+
+    .btn-warn {
+      background: var(--warn);
+      color: #1c1917;
+    }
+
+    .row-item {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: rgba(59, 130, 246, 0.18);
+      color: #93c5fd;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #f8fafc;
+      color: #0f172a;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      z-index: 200;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <!-- ورود به صفحه کنترل -->
+    <div class="card" id="lockScreen">
+      <h1>ورود به بخش کنترل</h1>
+      <p class="muted" style="margin-bottom: 14px;">رمز دسترسی را وارد کنید تا تنظیمات حساب، بدهی‌ها و اخبار باز شود.</p>
+      <input type="password" class="input" id="adminPassInput" placeholder="رمز دسترسی" />
+      <button class="btn btn-primary" id="unlockBtn">ورود</button>
+    </div>
+
+    <!-- محتوای اصلی پس از ورود -->
+    <div id="adminContent" style="display: none; flex-direction: column; gap: 16px;">
+      <div class="card">
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;">
+          <div>
+            <h1>تنظیمات حساب مقصد و مدیریت</h1>
+            <div class="muted" id="dbConnText">در حال اتصال به دیتابیس...</div>
+          </div>
+          <span class="pill" id="liveSyncBadge">همگام‌سازی زنده</span>
+        </div>
+      </div>
+
+      <!-- فرم تغییر شماره کارت، شبا و شماره حساب -->
+      <div class="card">
+        <h2>تغییر شماره کارت، شبا و حساب مقصد</h2>
+        <p class="muted" style="margin-bottom: 12px;">
+          هر تغییری اینجا ذخیره کنید، بلافاصله در صفحه پرداخت واحدها (مثل شارژ برج ۴ آقای رحیمی) به‌روز می‌شود.
+        </p>
+        <form id="paymentInfoForm">
+          <label class="muted" style="display: block; margin-bottom: 4px;">نام صاحب حساب</label>
+          <input type="text" class="input" id="ownerInput" placeholder="مثلاً: مدیریت ساختمان یا اشکان رحیمی" required />
+
+          <label class="muted" style="display: block; margin-bottom: 4px;">شماره کارت</label>
+          <input type="text" class="input" id="cardInput" dir="ltr" placeholder="6037-9918-1234-5678" required />
+
+          <label class="muted" style="display: block; margin-bottom: 4px;">شماره شبا (بدون یا با IR)</label>
+          <input type="text" class="input" id="shebaInput" dir="ltr" placeholder="IR000000000000000000000000" required />
+
+          <label class="muted" style="display: block; margin-bottom: 4px;">شماره حساب</label>
+          <input type="text" class="input" id="accountInput" dir="ltr" placeholder="0102030405001" required />
+
+          <button type="submit" class="btn btn-success">ذخیره تغییرات شماره کارت و شبا</button>
+        </form>
+      </div>
+
+      <!-- مدیریت وضعیت پرداخت‌ها و تایید نهایی -->
+      <div class="card">
+        <h2>وضعیت بدهی‌ها و تایید پرداخت‌ها</h2>
+        <div id="adminDebtsList"></div>
+      </div>
+
+      <!-- ثبت خبر اضطراری متحرک -->
+      <div class="card">
+        <h2>خبر اضطراری (نمایش با انیمیشن در صفحه اصلی)</h2>
+        <form id="urgentForm">
+          <input type="text" class="input" id="urgentTitleInput" placeholder="عنوان خبر اضطراری (مثلاً: قطع آب اضطراری)" />
+          <textarea class="textarea" rows="2" id="urgentTextInput" placeholder="متن خبر فوری را بنویسید..."></textarea>
+          <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+            <button type="submit" class="btn btn-warn">فعال کردن خبر اضطراری</button>
+            <button type="button" class="btn btn-primary" id="clearUrgentBtn">غیرفعال کردن خبر</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getDatabase,
+      ref,
+      onValue,
+      set,
+      update
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+    // رمز دسترسی ساده برای باز کردن این صفحه (حتماً تغییر دهید)
+    const ADMIN_PASSCODE = "admin123";
+
+    // تنظیمات Firebase شما (کلید apiKey را بین "" قرار دهید)
+    const firebaseConfig = {
+      apiKey: "AIzaSyCEuBvnCZkmsOy_JCwVNGHp2G1ndSpTfWQ",
+      authDomain: "building-manager-38756.firebaseapp.com",
+      databaseURL: "https://building-manager-38756-default-rtdb.firebaseio.com",
+      projectId: "building-manager-38756",
+      storageBucket: "building-manager-38756.appspot.com",
+      messagingSenderId: "842453284967",
+      appId: "1:842453284967:web:507a7c6666424c66838d16"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 2500);
+    }
+
+    function formatMoney(n) {
+      return Number(n || 0).toLocaleString("fa-IR") + " تومان";
+    }
+
+    // قفل صفحه
+    document.getElementById("unlockBtn").addEventListener("click", () => {
+      const val = document.getElementById("adminPassInput").value.trim();
+      if (val === ADMIN_PASSCODE) {
+        document.getElementById("lockScreen").style.display = "none";
+        document.getElementById("adminContent").style.display = "flex";
+        showToast("وارد شدید");
+      } else {
+        showToast("رمز اشتباه است");
+      }
+    });
+
+    // وضعیت اتصال
+    onValue(ref(db, ".info/connected"), snap => {
+      document.getElementById("dbConnText").textContent =
+        snap.val() === true ? "متصل به دیتابیس زنده" : "در حال انتظار برای اتصال دیتابیس...";
+    });
+
+    // خواندن و پر کردن فرم اطلاعات حساب
+    onValue(ref(db, "paymentInfo"), snap => {
+      if (snap.exists()) {
+        const d = snap.val();
+        document.getElementById("ownerInput").value = d.owner || "";
+        document.getElementById("cardInput").value = d.card || "";
+        document.getElementById("shebaInput").value = d.sheba || "";
+        document.getElementById("accountInput").value = d.account || "";
+      }
+    });
+
+    // ذخیره شماره کارت، شبا و حساب
+    document.getElementById("paymentInfoForm").addEventListener("submit", async e => {
+      e.preventDefault();
+      try {
+        await set(ref(db, "paymentInfo"), {
+          owner: document.getElementById("ownerInput").value.trim(),
+          card: document.getElementById("cardInput").value.trim(),
+          sheba: document.getElementById("shebaInput").value.trim(),
+          account: document.getElementById("accountInput").value.trim()
+        });
+        showToast("شماره کارت و شبا به‌روزرسانی شد");
+      } catch {
+        showToast("خطا در ذخیره اطلاعات");
+      }
+    });
+
+    // نمایش و تایید بدهی‌ها
+    onValue(ref(db, "debts"), snap => {
+      const container = document.getElementById("adminDebtsList");
+      container.innerHTML = "";
+      if (!snap.exists()) return;
+
+      Object.values(snap.val()).forEach(debt => {
+        const div = document.createElement("div");
+        div.className = "row-item";
+        div.innerHTML = `
+          <div>
+            <div><strong>${debt.residentName} — ${debt.unitCode}</strong> (${debt.title})</div>
+            <div class="muted">مبلغ: ${formatMoney(debt.amount)} | وضعیت: ${debt.status} ${debt.trackingCode ? "| کد: " + debt.trackingCode : ""}</div>
+          </div>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <button class="btn btn-success" data-approve="${debt.id}">تایید نهایی</button>
+            <button class="btn btn-warn" data-reset="${debt.id}">برگشت به بدهکار</button>
+          </div>
+        `;
+        container.appendChild(div);
+      });
+
+      container.querySelectorAll("[data-approve]").forEach(btn => {
+        btn.addEventListener("click", async () => {
+          await update(ref(db, `debts/${btn.dataset.approve}`), { status: "paid" });
+          showToast("پرداخت تایید نهایی شد");
+        });
+      });
+
+      container.querySelectorAll("[data-reset]").forEach(btn => {
+        btn.addEventListener("click", async () => {
+          await update(ref(db, `debts/${btn.dataset.reset}`), { status: "unpaid", trackingCode: "" });
+          showToast("وضعیت به بدهکار برگشت");
+        });
+      });
+    });
+
+    // ثبت خبر اضطراری
+    document.getElementById("urgentForm").addEventListener("submit", async e => {
+      e.preventDefault();
+      await set(ref(db, "urgentNews"), {
+        active: true,
+        title: document.getElementById("urgentTitleInput").value.trim() || "اطلاعیه اضطراری",
+        text: document.getElementById("urgentTextInput").value.trim(),
+        date: new Date().toLocaleDateString("fa-IR")
+      });
+      showToast("خبر اضطراری فعال شد");
+    });
+
+    document.getElementById("clearUrgentBtn").addEventListener("click", async () => {
+      await update(ref(db, "urgentNews"), { active: false });
+      showToast("خبر اضطراری غیرفعال شد");
+    });
+  </script>
+</body>
+</html>
