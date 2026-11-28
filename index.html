@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>سامانه هوشمند مدیریت ساختمان</title>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --warning: #d97706;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: Tahoma, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      margin: 0;
+      padding: 16px;
+      line-height: 1.6;
+    }
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+    header {
+      background: linear-gradient(135deg, #1e3a8a, #2563eb);
+      color: #fff;
+      padding: 20px;
+      border-radius: 16px;
+      margin-bottom: 16px;
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.18);
+    }
+    header h1 { margin: 0 0 6px 0; font-size: 20px; }
+    header p { margin: 0; font-size: 13px; opacity: 0.92; }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      flex: 1;
+      min-width: 110px;
+      padding: 10px 12px;
+      border: none;
+      border-radius: 10px;
+      background: #e2e8f0;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+    .card h2 {
+      margin: 0 0 12px 0;
+      font-size: 16px;
+      color: #1e293b;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+    }
+
+    .item {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+    .item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .badge {
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: bold;
+    }
+    .badge-paid { background: #dcfce7; color: var(--success); }
+    .badge-unpaid { background: #fee2e2; color: var(--danger); }
+    .badge-pending { background: #fef3c7; color: var(--warning); }
+
+    input, textarea, select {
+      width: 100%;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 14px;
+      background: #fff;
+    }
+    .btn {
+      padding: 10px 16px;
+      border: none;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-danger { background: #fee2e2; color: var(--danger); }
+    .btn-outline { background: #e2e8f0; color: var(--text); }
+    .btn-sm { padding: 6px 10px; font-size: 12px; }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .stat-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+    }
+    .stat-box strong { display: block; font-size: 16px; margin-top: 4px; }
+    .hidden { display: none; }
+    .muted { color: var(--muted); font-size: 12px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>سامانه مدیریت ساختمان</h1>
+      <p>اطلاع‌رسانی، وضعیت شارژ واحدها، گزارش هزینه‌ها و ثبت درخواست ساکنین</p>
+    </header>
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('resident', this)">پنل ساکنین</button>
+      <button class="tab-btn" onclick="switchTab('expenses', this)">هزینه‌های ساختمان</button>
+      <button class="tab-btn" onclick="switchTab('requests', this)">ثبت درخواست / خرابی</button>
+      <button class="tab-btn" onclick="openManagerTab(this)">پنل مدیر</button>
+    </div>
+
+    <div id="tab-resident">
+      <div class="summary-grid" id="summaryStats"></div>
+
+      <div class="card">
+        <h2>اطلاعیه‌های مهم ساختمان</h2>
+        <div id="announcementsList"></div>
+      </div>
+
+      <div class="card">
+        <h2>وضعیت شارژ واحدها</h2>
+        <div id="unitsPublicList"></div>
+      </div>
+    </div>
+
+    <div id="tab-expenses" class="hidden">
+      <div class="card">
+        <h2>لیست هزینه‌های انجام‌شده ساختمان</h2>
+        <div id="expensesList"></div>
+      </div>
+    </div>
+
+    <div id="tab-requests" class="hidden">
+      <div class="card">
+        <h2>ارسال پیام یا گزارش خرابی به مدیر</h2>
+        <input id="reqUnit" type="text" placeholder="شماره واحد یا نام شما (مثلاً: واحد ۴)" />
+        <textarea id="reqText" rows="3" placeholder="توضیح مشکل یا پیشنهاد (مثلاً: لامپ راهرو طبقه دوم سوخته است)..."></textarea>
+        <button class="btn btn-primary" onclick="addRequest()">ارسال به مدیر</button>
+      </div>
+      <div class="card">
+        <h2>درخواست‌های ثبت‌شده</h2>
+        <div id="requestsPublicList"></div>
+      </div>
+    </div>
+
+    <div id="tab-manager" class="hidden">
+      <div class="card">
+        <h2>انتشار اطلاعیه جدید</h2>
+        <input id="annTitle" type="text" placeholder="عنوان اطلاعیه (مثلاً: زمان‌بندی قطعی برق یا جلسه ساختمان)" />
+        <textarea id="annBody" rows="3" placeholder="متن کامل اطلاعیه..."></textarea>
+        <button class="btn btn-primary" onclick="addAnnouncement()">انتشار اطلاعیه</button>
+      </div>
+
+      <div class="card">
+        <h2>مدیریت واحدها و وضعیت شارژ</h2>
+        <div style="display:flex; gap:8px; margin-bottom:10px; flex-wrap:wrap;">
+          <input id="newUnitName" type="text" placeholder="نام واحد جدید (مثلاً: واحد ۵)" style="margin:0; flex:1; min-width:120px;" />
+          <input id="newUnitAmount" type="number" placeholder="مبلغ شارژ (تومان)" style="margin:0; flex:1; min-width:120px;" />
+          <button class="btn btn-primary" onclick="addUnit()">افزودن</button>
+        </div>
+        <div id="unitsManagerList"></div>
+      </div>
+
+      <div class="card">
+        <h2>ثبت هزینه جدید ساختمان</h2>
+        <input id="expTitle" type="text" placeholder="شرح هزینه (مثلاً: سرویس آسانسور یا قبض برق مشاعات)" />
+        <input id="expAmount" type="number" placeholder="مبلغ به تومان" />
+        <button class="btn btn-primary" onclick="addExpense()">ثبت هزینه</button>
+      </div>
+
+      <div class="card">
+        <h2>پشتیبان‌گیری و بازیابی اطلاعات</h2>
+        <p class="muted">برای انتقال اطلاعات یا ذخیره نسخه پشتیبان از دکمه‌های زیر استفاده کنید:</p>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-outline" onclick="exportBackup()">کپی کد پشتیبان</button>
+          <button class="btn btn-outline" onclick="importBackup()">بازیابی از کد پشتیبان</button>
+          <button class="btn btn-danger" onclick="resetDemo()">بازنشانی اطلاعات</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const ADMIN_PASS = "1234";
+    let isAdminUnlocked = false;
+
+    const defaultData = {
+      announcements: [
+        {
+          id: 1,
+          title: "خوش آمدید به سامانه مدیریت ساختمان",
+          body: "اطلاعیه‌های مهم، زمان‌بندی قطعی‌ها و وضعیت شارژ ماهانه در این صفحه قرار می‌گیرد.",
+          date: "امروز"
+        }
+      ],
+      units: [
+        { id: 1, name: "واحد ۱", amount: 500000, paid: true },
+        { id: 2, name: "واحد ۲", amount: 500000, paid: false },
+        { id: 3, name: "واحد ۳", amount: 500000, paid: true },
+        { id: 4, name: "واحد ۴", amount: 500000, paid: false }
+      ],
+      expenses: [
+        { id: 1, title: "سرویس ماهانه آسانسور", amount: 1200000, date: "این ماه" },
+        { id: 2, title: "نظافت راه‌پله و پارکینگ", amount: 600000, date: "این ماه" }
+      ],
+      requests: [
+        { id: 1, unit: "واحد ۲", text: "بررسی فشار پمپ آب در ساعات اوج مصرف", done: false }
+      ]
+    };
+
+    let data = JSON.parse(localStorage.getItem("building_app_v1")) || defaultData;
+
+    function saveData() {
+      localStorage.setItem("building_app_v1", JSON.stringify(data));
+      renderAll();
+    }
+
+    function switchTab(tabName, btn) {
+      ["resident", "expenses", "requests", "manager"].forEach(t => {
+        document.getElementById("tab-" + t).classList.add("hidden");
+      });
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById("tab-" + tabName).classList.remove("hidden");
+      if (btn) btn.classList.add("active");
+    }
+
+    function openManagerTab(btn) {
+      if (!isAdminUnlocked) {
+        const pass = prompt("رمز ورود مدیر ساختمان را وارد کنید (پیش‌فرض: 1234):");
+        if (pass !== ADMIN_PASS) {
+          alert("رمز اشتباه است!");
+          return;
+        }
+        isAdminUnlocked = true;
+      }
+      switchTab("manager", btn);
+    }
+
+    function addAnnouncement() {
+      const title = document.getElementById("annTitle").value.trim();
+      const body = document.getElementById("annBody").value.trim();
+      if (!title || !body) return alert("لطفاً عنوان و متن اطلاعیه را وارد کنید.");
+      data.announcements.unshift({
+        id: Date.now(),
+        title,
+        body,
+        date: new Date().toLocaleDateString("fa-IR")
+      });
+      document.getElementById("annTitle").value = "";
+      document.getElementById("annBody").value = "";
+      saveData();
+      alert("اطلاعیه منتشر شد.");
+    }
+
+    function deleteAnnouncement(id) {
+      data.announcements = data.announcements.filter(a => a.id !== id);
+      saveData();
+    }
+
+    function addUnit() {
+      const name = document.getElementById("newUnitName").value.trim();
+      const amount = Number(document.getElementById("newUnitAmount").value) || 500000;
+      if (!name) return alert("نام واحد را بنویسید.");
+      data.units.push({ id: Date.now(), name, amount, paid: false });
+      document.getElementById("newUnitName").value = "";
+      document.getElementById("newUnitAmount").value = "";
+      saveData();
+    }
+
+    function toggleUnitPaid(id) {
+      const u = data.units.find(x => x.id === id);
+      if (u) { u.paid = !u.paid; saveData(); }
+    }
+
+    function deleteUnit(id) {
+      data.units = data.units.filter(x => x.id !== id);
+      saveData();
+    }
+
+    function addExpense() {
+      const title = document.getElementById("expTitle").value.trim();
+      const amount = Number(document.getElementById("expAmount").value);
+      if (!title || !amount) return alert("شرح هزینه و مبلغ را وارد کنید.");
+      data.expenses.unshift({
+        id: Date.now(),
+        title,
+        amount,
+        date: new Date().toLocaleDateString("fa-IR")
+      });
+      document.getElementById("expTitle").value = "";
+      document.getElementById("expAmount").value = "";
+      saveData();
+      alert("هزینه ثبت شد.");
+    }
+
+    function deleteExpense(id) {
+      data.expenses = data.expenses.filter(x => x.id !== id);
+      saveData();
+    }
+
+    function addRequest() {
+      const unit = document.getElementById("reqUnit").value.trim();
+      const text = document.getElementById("reqText").value.trim();
+      if (!unit || !text) return alert("شماره واحد و متن درخواست را وارد کنید.");
+      data.requests.unshift({ id: Date.now(), unit, text, done: false });
+      document.getElementById("reqUnit").value = "";
+      document.getElementById("reqText").value = "";
+      saveData();
+      alert("درخواست شما ثبت شد.");
+    }
+
+    function toggleRequestDone(id) {
+      const r = data.requests.find(x => x.id === id);
+      if (r) { r.done = !r.done; saveData(); }
+    }
+
+    function formatNum(n) {
+      return Number(n).toLocaleString("fa-IR") + " تومان";
+    }
+
+    function exportBackup() {
+      const code = JSON.stringify(data);
+      navigator.clipboard.writeText(code).then(() => {
+        alert("کد پشتیبان در حافظه کپی شد.");
+      });
+    }
+
+    function importBackup() {
+      const code = prompt("کد پشتیبان قبلی را اینجا وارد کنید:");
+      if (!code) return;
+      try {
+        data = JSON.parse(code);
+        saveData();
+        alert("اطلاعات با موفقیت بازیابی شد.");
+      } catch (e) {
+        alert("کد وارد شده معتبر نیست.");
+      }
+    }
+
+    function resetDemo() {
+      if (confirm("همه اطلاعات به حالت اولیه برگردد؟")) {
+        data = JSON.parse(JSON.stringify(defaultData));
+        saveData();
+      }
+    }
+
+    function renderAll() {
+      const paidCount = data.units.filter(u => u.paid).length;
+      const totalCollected = data.units.filter(u => u.paid).reduce((s, u) => s + u.amount, 0);
+      const totalExp = data.expenses.reduce((s, e) => s + e.amount, 0);
+
+      document.getElementById("summaryStats").innerHTML = `
+        <div class="stat-box"><span class="muted">واحدهای تسویه‌شده</span><strong>${paidCount} از ${data.units.length}</strong></div>
+        <div class="stat-box"><span class="muted">شارژ دریافتی</span><strong style="color:var(--success)">${formatNum(totalCollected)}</strong></div>
+        <div class="stat-box"><span class="muted">مجموع هزینه‌ها</span><strong style="color:var(--danger)">${formatNum(totalExp)}</strong></div>
+      `;
+
+      document.getElementById("announcementsList").innerHTML = data.announcements.length
+        ? data.announcements.map(a => `
+          <div class="item">
+            <div class="item-header">
+              <strong>${a.title}</strong>
+              <span class="muted">${a.date}</span>
+            </div>
+            <p style="margin:6px 0 0 0;">${a.body}</p>
+            ${isAdminUnlocked ? `<button class="btn btn-danger btn-sm" style="margin-top:8px;" onclick="deleteAnnouncement(${a.id})">حذف اطلاعیه</button>` : ""}
+          </div>
+        `).join("")
+        : `<p class="muted">اطلاعیه‌ای ثبت نشده است.</p>`;
+
+      document.getElementById("unitsPublicList").innerHTML = data.units.map(u => `
+        <div class="item item-header">
+          <div><strong>${u.name}</strong> <span class="muted">(${formatNum(u.amount)})</span></div>
+          <span class="badge ${u.paid ? "badge-paid" : "badge-unpaid"}">${u.paid ? "پرداخت شده" : "بدهکار / در انتظار"}</span>
+        </div>
+      `).join("");
+
+      document.getElementById("unitsManagerList").innerHTML = data.units.map(u => `
+        <div class="item item-header">
+          <div>
+            <strong>${u.name}</strong> — <span class="muted">${formatNum(u.amount)}</span>
+            <span class="badge ${u.paid ? "badge-paid" : "badge-unpaid"}" style="margin-right:6px;">${u.paid ? "تسویه" : "بدهکار"}</span>
+          </div>
+          <div style="display:flex; gap:6px;">
+            <button class="btn btn-outline btn-sm" onclick="toggleUnitPaid(${u.id})">تغییر وضعیت</button>
+            <button class="btn btn-danger btn-sm" onclick="deleteUnit(${u.id})">حذف</button>
+          </div>
+        </div>
+      `).join("");
+
+      document.getElementById("expensesList").innerHTML = data.expenses.length
+        ? data.expenses.map(e => `
+          <div class="item item-header">
+            <div><strong>${e.title}</strong><div class="muted">${e.date}</div></div>
+            <div style="display:flex; align-items:center; gap:8px;">
+              <strong>${formatNum(e.amount)}</strong>
+              ${isAdminUnlocked ? `<button class="btn btn-danger btn-sm" onclick="deleteExpense(${e.id})">حذف</button>` : ""}
+            </div>
+          </div>
+        `).join("")
+        : `<p class="muted">هزینه‌ای ثبت نشده است.</p>`;
+
+      document.getElementById("requestsPublicList").innerHTML = data.requests.length
+        ? data.requests.map(r => `
+          <div class="item">
+            <div class="item-header">
+              <strong>${r.unit}</strong>
+              <span class="badge ${r.done ? "badge-paid" : "badge-pending"}">${r.done ? "رسیدگی شد" : "در حال بررسی"}</span>
+            </div>
+            <p style="margin:6px 0 0 0;">${r.text}</p>
+            ${isAdminUnlocked ? `<button class="btn btn-outline btn-sm" style="margin-top:8px;" onclick="toggleRequestDone(${r.id})">تغییر وضعیت رسیدگی</button>` : ""}
+          </div>
+        `).join("")
+        : `<p class="muted">درخواستی ثبت نشده است.</p>`;
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>
